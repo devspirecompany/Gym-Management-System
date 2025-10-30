@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-TRIM FIT GYM - Join Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1F2937;
+            color: #E5E7EB;
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            height: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #E5E7EB;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #F59E0B;
+        }
+
+        .nav-link i {
+            font-size: 0.9rem;
+        }
+
+        .logo-img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Signup Container */
+        .signup-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .signup-header h1 {
+            font-size: 2.5rem;
+            color: #F59E0B;
+            margin-bottom: 1rem;
+        }
+
+        .signup-header p {
+            color: #9CA3AF;
+        }
+
+        /* Section Headers */
+        h3 {
+            color: #F59E0B;
+            margin: 2rem 0 1.5rem 0;
+            font-size: 1.3rem;
+            border-bottom: 2px solid rgba(245, 158, 11, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #E5E7EB;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #DC2626;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #E5E7EB;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        /* Placeholder styles */
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #6B7280;
+            opacity: 1;
+        }
+
+        /* Select dropdown option colors */
+        .form-group select option {
+            background-color: #1F2937;
+            color: #E5E7EB;
+            padding: 0.5rem;
+        }
+
+        /* Fix for select dropdown appearance */
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23E5E7EB' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #F59E0B;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Checkbox Styles */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.8rem;
+            margin-top: 0.2rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+            color: #D1D5DB;
+        }
+
+        .checkbox-group a {
+            color: #F59E0B;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        /* Agreement Section */
+        .agreement-section {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .agreement-section h4 {
+            color: #F59E0B;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #F59E0B, #DC2626);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .signup-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .signup-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="X-TRIM FIT GYM" class="logo-img">
+        </div>
+        <a href="ClientHomepage.html" class="nav-link">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </nav>
+
+    <!-- Signup Form -->
+    <div class="signup-container">
+        <div class="signup-header">
+            <h1>Join X-TRIM FIT GYM</h1>
+            <p>Start your fitness journey with us today</p>
+        </div>
+
+        <form id="signupForm">
+            <h3>Basic Information</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="+63 XXX XXX XXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span class="required">*</span></label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3>Contact & Address</h3>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="address">Complete Address <span class="required">*</span></label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter your complete address (Street, Barangay, City, Province)" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="emergencyName">Emergency Contact Name <span class="required">*</span></label>
+                    <input type="text" id="emergencyName" name="emergencyName" placeholder="Enter emergency contact name" required>
+                </div>
+                <div class="form-group">
+                    <label for="emergencyPhone">Emergency Contact Number <span class="required">*</span></label>
+                    <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="+63 XXX XXX XXXX" required>
+                </div>
+            </div>
+
+            <h3>Gym Information</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="membershipPlan">Membership Plan <span class="required">*</span></label>
+                    <select id="membershipPlan" name="membershipPlan" required>
+                        <option value="">Select Plan</option>
+                        <option value="basic">Basic (₱1,500/month)</option>
+                        <option value="premium">Premium (₱2,500/month)</option>
+                        <option value="vip">VIP (₱3,500/month)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fitnessGoal">Primary Fitness Goal <span class="required">*</span></label>
+                    <select id="fitnessGoal" name="fitnessGoal" required>
+                        <option value="">Select Goal</option>
+                        <option value="weight-loss">Weight Loss</option>
+                        <option value="muscle-gain">Muscle Building</option>
+                        <option value="general-fitness">General Fitness</option>
+                        <option value="strength-training">Strength Training</option>
+                        <option value="endurance">Endurance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="workoutTime">Preferred Workout Time <span class="required">*</span></label>
+                    <select id="workoutTime" name="workoutTime" required>
+                        <option value="">Select Time</option>
+                        <option value="morning">Morning (5AM - 11AM)</option>
+                        <option value="afternoon">Afternoon (12PM - 5PM)</option>
+                        <option value="evening">Evening (6PM - 10PM)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="hearAboutUs">How did you hear about us?</label>
+                    <select id="hearAboutUs" name="hearAboutUs">
+                        <option value="">Select Option</option>
+                        <option value="social-media">Social Media</option>
+                        <option value="friend">Friend/Family</option>
+                        <option value="online-search">Online Search</option>
+                        <option value="flyer">Flyer/Poster</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3>Health Information</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="medicalConditions">Medical Conditions</label>
+                    <input type="text" id="medicalConditions" name="medicalConditions" placeholder="e.g., Asthma, High Blood Pressure (leave blank if none)">
+                </div>
+                <div class="form-group">
+                    <label for="medications">Current Medications</label>
+                    <input type="text" id="medications" name="medications" placeholder="List any medications (leave blank if none)">
+                </div>
+                <div class="form-group">
+                    <label for="experienceLevel">Gym Experience <span class="required">*</span></label>
+                    <select id="experienceLevel" name="experienceLevel" required>
+                        <option value="">Select Experience Level</option>
+                        <option value="beginner">Beginner (0-6 months)</option>
+                        <option value="intermediate">Intermediate (6 months - 2 years)</option>
+                        <option value="advanced">Advanced (2+ years)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="agreement-section">
+                <h4><i class="fas fa-file-contract"></i> Terms & Agreements</h4>
+                <p style="color: #9CA3AF; margin-bottom: 1rem;">Please read and agree to the following before completing your registration:</p>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I have read and agree to the <a href="#" onclick="showTerms(event)">Terms and Conditions</a> <span class="required">*</span></label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="privacy" name="privacy" required>
+                    <label for="privacy">I have read and agree to the <a href="#" onclick="showPrivacy(event)">Privacy Policy</a> <span class="required">*</span></label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="waiver" name="waiver" required>
+                    <label for="waiver">I understand and agree to the <a href="#" onclick="showWaiver(event)">Liability Waiver</a> <span class="required">*</span></label>
+                </div>
+            </div>
+
+            <div class="form-group full-width" style="margin-top: 2rem;">
+                <button type="submit" class="btn btn-block"><i class="fas fa-check-circle"></i> Complete Sign Up</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Form submission handling
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if all required checkboxes are checked
+            const terms = document.getElementById('terms').checked;
+            const privacy = document.getElementById('privacy').checked;
+            const waiver = document.getElementById('waiver').checked;
+            
+            if (!terms || !privacy || !waiver) {
+                alert('Please agree to all terms and conditions before submitting.');
+                return;
+            }
+            
+            // Redirect to dashboard after successful signup
+            window.location.href = 'ClientDashboard.html';
+        });
+
+        // Age verification
+        document.getElementById('dob').addEventListener('change', function() {
+            const dob = new Date(this.value);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const monthDiff = today.getMonth() - dob.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            
+            if (age < 18) {
+                alert('You must be at least 18 years old to sign up.');
+                this.value = '';
+            }
+        });
+
+        // Show Terms and Conditions
+        function showTerms(e) {
+            e.preventDefault();
+            alert('Terms and Conditions\n\nThis would open a modal or new page with the full terms and conditions.\n\nFor demo purposes, this is a placeholder.');
+        }
+
+        // Show Privacy Policy
+        function showPrivacy(e) {
+            e.preventDefault();
+            alert('Privacy Policy\n\nThis would open a modal or new page with the full privacy policy.\n\nFor demo purposes, this is a placeholder.');
+        }
+
+        // Show Liability Waiver
+        function showWaiver(e) {
+            e.preventDefault();
+            alert('Liability Waiver\n\nThis would open a modal or new page with the full liability waiver.\n\nFor demo purposes, this is a placeholder.');
+        }
+    </script>
+</body>
+</html>

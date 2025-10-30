@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-TRIM FIT GYM - My Workouts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #E41E26;
+            --primary-yellow: #F9C513;
+            --primary-gray: #6A7B94;
+            --bg-dark: #1a1d29;
+            --bg-darker: #13161f;
+            --bg-light: #22252f;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #b8bcc8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation Bar */
+        .top-navbar {
+            background: rgba(19, 22, 31, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+
+        .logo {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 12px rgba(248, 197, 19, 0.6));
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, #E41E26, #6A7B94, #F9C513);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-icon, .notification-icon {
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .chat-icon:hover, .notification-icon:hover {
+            color: var(--primary-yellow);
+            background: rgba(249, 197, 19, 0.1);
+            border-color: rgba(249, 197, 19, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249, 197, 19, 0.2);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: linear-gradient(135deg, #E41E26, #ff4444);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.3rem;
+            border-radius: 9px;
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 2px 8px rgba(228, 30, 38, 0.4);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 0.3rem 0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.5rem 0.8rem 0.5rem 0.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .user-profile:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(249, 197, 19, 0.2);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #E41E26, #F9C513);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .user-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .user-info p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 5px);
+            right: 0;
+            background: #22252f;
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            min-width: 180px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(5px);
+            transition: all 0.2s ease;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-profile.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 1rem;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .dropdown-item:hover i {
+            color: var(--primary-yellow);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 90px;
+            height: calc(100vh - 80px);
+            background: rgba(19, 22, 31, 0.9);
+            backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            z-index: 900;
+            padding: 1.5rem 0;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.expanded {
+                transform: translateX(0);
+                width: 280px;
+                box-shadow: 5px 0 30px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        .sidebar.expanded {
+            width: 280px;
+            padding: 1.5rem;
+        }
+
+        .sidebar-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            color: var(--primary);
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 0 0 1.5rem 1rem;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toggle {
+                display: flex;
+            }
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(249, 197, 19, 0.2);
+            transform: translateX(3px);
+        }
+
+        .sidebar-toggle i {
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .sidebar.expanded .sidebar-toggle i {
+            transform: rotate(-180deg);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 1.2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            white-space: nowrap;
+            border-radius: 12px;
+            margin: 0 0.5rem;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .sidebar-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu a:hover::before {
+            opacity: 1;
+        }
+
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(249, 197, 19, 0.15), transparent);
+            color: var(--primary-yellow);
+            font-weight: 600;
+            border-left: 3px solid var(--primary-yellow);
+            margin-left: 0;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-menu a.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(249, 197, 19, 0.1), transparent);
+            z-index: -1;
+        }
+
+        .sidebar-menu a i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar-menu a span {
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            position: relative;
+            z-index: 1;
+            transform: translateX(-10px);
+        }
+
+        .sidebar.expanded .sidebar-menu a span {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 90px;
+            padding: 2.5rem;
+            padding-top: 1rem;
+            min-height: calc(100vh - 80px);
+            transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .sidebar.expanded ~ .main-content {
+            margin-left: 280px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+                padding-top: 5.5rem;
+            }
+            
+            .sidebar.expanded ~ .main-content {
+                margin-left: 0;
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(228, 30, 38, 0.08), rgba(249, 197, 19, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            margin: 6rem 0 2.5rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E41E26, #F9C513);
+        }
+
+        .page-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .page-header h1 i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Workout Plan Card */
+        .workout-plan-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workout-plan-card {
+            position: relative;
+        }
+
+        .workout-plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #E41E26, #6A7B94, #F9C513);
+        }
+
+        .active-plan {
+            border-left: 4px solid #22c55e;
+            background: rgba(34, 197, 94, 0.03);
+        }
+
+        .plan-details {
+            margin-top: 1.5rem;
+        }
+
+        .plan-details h3 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .exercise-list h3 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Weekly Schedule Styles */
+        .week-schedule {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.2rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .day-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .day-card.active {
+            border-left: 3px solid #22c55e;
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .day-header h3 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .workout-type {
+            display: inline-block;
+            background: rgba(249, 197, 19, 0.15);
+            color: #F9C513;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        .exercise-count {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.8rem;
+        }
+
+        .exercise-count i {
+            color: var(--primary);
+        }
+
+        .workout-plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .workout-plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .workout-plan-title {
+            flex: 1;
+        }
+
+        .workout-plan-title h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .workout-plan-title h2 i {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .workout-plan-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .workout-plan-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .workout-plan-meta i {
+            color: var(--primary);
+            font-size: 1em;
+        }
+
+        .plan-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .plan-status-badge.completed {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            border-color: rgba(34, 197, 94, 0.2);
+        }
+
+        .plan-status-badge i {
+            font-size: 0.9em;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .progress-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .progress-percentage {
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.05);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #E41E26, #6A7B94, #F9C513);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Exercise List */
+        .exercise-list {
+            margin-bottom: 1.5rem;
+        }
+
+        .exercise-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .exercise-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exercise-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .exercise-name i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 255, 157, 0.1);
+            border-radius: 8px;
+        }
+
+        .exercise-day {
+            background: rgba(0, 168, 255, 0.15);
+            color: #00a8ff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 168, 255, 0.2);
+        }
+
+        .exercise-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-detail {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.8rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .exercise-detail-label {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        .exercise-detail-label i {
+            font-size: 0.9em;
+        }
+
+        .exercise-detail-value {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .exercise-notes {
+            background: rgba(0, 168, 255, 0.08);
+            border-left: 3px solid #00a8ff;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .exercise-notes p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .exercise-notes strong {
+            color: #00a8ff;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.2), rgba(0, 168, 255, 0.2));
+            color: var(--primary);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+        }
+
+        .btn-primary::before {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.3), rgba(0, 168, 255, 0.3));
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary::before {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-secondary:hover {
+            color: var(--text-primary);
+        }
+
+        .btn i {
+            font-size: 1.1em;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+            border: 1px dashed var(--card-border);
+            border-radius: 18px;
+            margin-bottom: 2rem;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--bg-darker);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-darker);
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0;
+        }
+
+        .modal-header h3 i {
+            color: var(--primary);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 59, 48, 0.1);
+            color: #ff3b30;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            background: var(--bg-darker);
+            position: sticky;
+            bottom: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Style only the form groups that contain select elements */
+        .form-group:has(select) {
+            position: relative;
+        }
+        
+        /* Style only the select elements */
+        select, .form-select {
+            width: 100%;
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        /* Custom dropdown arrow for select elements */
+        .form-group:has(select) {
+            position: relative;
+        }
+        
+        .form-group:has(select)::after {
+            content: '▼';
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(-50%);
+            color: #ffffff;
+            font-size: 0.7rem;
+            pointer-events: none;
+            opacity: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        /* Hover state for select elements */
+        select:hover, .form-select:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Focus state for select elements */
+        select:focus, .form-select:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+        }
+        
+        select:hover, .form-select:hover {
+            border-color: var(--primary-yellow);
+        }
+        
+        select:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 0 2px rgba(249, 197, 19, 0.2);
+        }
+        
+        select option {
+            background-color: var(--bg-darker);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+        }
+        
+        select option:hover, 
+        select option:focus, 
+        select option:checked {
+            background-color: var(--primary-yellow);
+            color: #1a1a1a;
+        }
+
+        .form-group label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.9rem 1.2rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 255, 157, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .plan-detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-detail-section h4 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .plan-detail-section h4 i {
+            color: var(--primary);
+        }
+
+        .plan-detail-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        .plan-detail-item h5 {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-detail-item p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Chat Panel */
+        .chat-panel {
+            position: fixed;
+            top: 80px;
+            right: -400px;
+            width: 400px;
+            height: calc(100vh - 80px);
+            background: var(--bg-darker);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease;
+            z-index: 999;
+        }
+
+        .chat-panel.active {
+            right: 0;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        .message.received .message-content {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .message.sent {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #E41E26, #F9C513);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            background: rgba(249, 197, 19, 0.1);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            max-width: 80%;
+            position: relative;
+            margin: 0;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary-yellow);
+        }
+
+        .message-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            margin: 0.25rem 0 0.5rem 0;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.75rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            resize: none;
+            min-height: 48px;
+            max-height: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 0 3px rgba(249, 197, 19, 0.1);
+        }
+
+        .chat-send-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-yellow);
+            color: var(--bg-darker);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .chat-send-btn:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249, 197, 19, 0.3);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 30, 40, 0.5);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 100, 120, 0.5);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(120, 120, 140, 0.7);
+        }
+        
+        /* Firefox scrollbar */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(100, 100, 120, 0.5) rgba(30, 30, 40, 0.5);
+        }
+
+        /* Notification Panel */
+        .notification-panel {
+            position: fixed;
+            top: 80px;
+            right: -400px;
+            width: 380px;
+            height: calc(100vh - 80px);
+            background: var(--bg-darker);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+            z-index: 1500;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notification-panel.active {
+            right: 0;
+        }
+
+        .notification-panel-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .notification-panel-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0;
+        }
+
+        .notification-panel-header h3 i {
+            color: var(--primary);
+        }
+
+        .notification-panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .notification-list-item {
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 14px;
+            margin-bottom: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .notification-list-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateX(-5px);
+        }
+
+        .notification-list-item.unread {
+            background: rgba(0, 255, 157, 0.05);
+            border-color: rgba(0, 255, 157, 0.1);
+        }
+
+        .notification-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .notification-icon-box.info {
+            background: linear-gradient(135deg, rgba(0, 198, 255, 0.15), rgba(0, 122, 255, 0.1));
+            color: #00c6ff;
+        }
+
+        .notification-icon-box.success {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.15), rgba(0, 209, 255, 0.1));
+            color: var(--primary);
+        }
+
+        .notification-time {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .top-navbar {
+                padding: 0 1.5rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+                padding-top: 5.5rem;
+            }
+            
+            .page-header {
+                padding: 1.75rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .workout-plan-card {
+                padding: 1.5rem;
+            }
+            
+            .workout-plan-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .exercise-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-navbar {
+                height: 70px;
+            }
+            
+            .sidebar {
+                top: 70px;
+                height: calc(100vh - 70px);
+            }
+            
+            .main-content {
+                padding: 1.25rem;
+                padding-top: 5rem;
+            }
+            
+            .page-header {
+                padding: 1.5rem 1.25rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.6rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .workout-plan-card {
+                padding: 1.25rem;
+            }
+            
+            .workout-plan-title h2 {
+                font-size: 1.3rem;
+            }
+            
+            .workout-plan-meta {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .exercise-item {
+                padding: 1.25rem;
+            }
+            
+            .exercise-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            
+            .user-info {
+                display: none;
+            }
+
+            .notification-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .modal {
+                width: 95%;
+                max-height: 90vh;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            .modal-footer {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+            }
+
+            .modal-footer .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 1rem;
+                padding-top: 4.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .exercise-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-navbar">
+        <div class="logo">
+            <img src="logo.png" alt="X-TRIM FIT GYM" class="logo-img">
+        </div>
+        <div class="nav-right">
+            <div class="chat-icon" onclick="toggleChatPanel()">
+                <i class="fas fa-comments"></i>
+            </div>
+            <div class="notification-icon" onclick="toggleNotificationPanel()">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="user-profile" onclick="event.stopPropagation(); toggleProfileDropdown()">
+                <div class="user-avatar">AQ</div>
+                <div class="user-info">
+                    <h4>Ashley Quicho</h4>
+                    <p>Premium Member</p>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+                <div class="dropdown-menu">
+                    <a href="ClientSettings.html" class="dropdown-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="ClientDashboard.html"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+            <li><a href="ClientWorkouts.html" class="active"><i class="fas fa-dumbbell"></i><span>Workout Plans</span></a></li>
+            <li><a href="ClientSchedule.html"><i class="fas fa-calendar-alt"></i><span>My Schedule</span></a></li>
+            <li><a href="ClientMealPlan.html"><i class="fas fa-utensils"></i><span>Meal Plans</span></a></li>
+            <li><a href="ClientProgress.html"><i class="fas fa-chart-line"></i><span>Progress</span></a></li>
+            <li><a href="ClientAchievement.html"><i class="fas fa-trophy"></i><span>Achievements</span></a></li>
+            <li><a href="ClientCoaches.html"><i class="fas fa-user-friends"></i><span>My Coach</span></a></li>
+            <li><a href="ClientMembership.html"><i class="fas fa-credit-card"></i><span>Membership</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-dumbbell"></i> My Workout Plans</h1>
+            <p>Track your progress and follow your personalized training programs</p>
+        </div>
+
+        <!-- Active Workout Plan -->
+        <!-- Active Plan Card -->
+        <div class="workout-plan-card active-plan">
+            <div class="workout-plan-header">
+                <div class="workout-plan-title">
+                    <h2><i class="fas fa-fire"></i> Active Plan</h2>
+                </div>
+                <div class="plan-status-badge">
+                    <i class="fas fa-check-circle"></i> Active
+                </div>
+            </div>
+
+            <div class="plan-details">
+                <h3>Muscle Building Program</h3>
+                <div class="workout-plan-meta">
+                    <span><i class="far fa-calendar-alt"></i> Started: June 15, 2024</span>
+                    <span><i class="far fa-clock"></i> 12 Weeks</span>
+                    <span><i class="fas fa-bullseye"></i> Muscle Gain</span>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <span>Program Progress</span>
+                        <span>Week 2 of 12</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 16.66%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Workout Schedule -->
+        <div class="workout-plan-card">
+            <div class="workout-plan-header">
+                <div class="workout-plan-title">
+                    <h2><i class="fas fa-calendar-week"></i> Week 2 Schedule</h2>
+                </div>
+                <div class="plan-status-badge">
+                    <i class="far fa-calendar-check"></i> Current Week
+                </div>
+            </div>
+            
+            <div class="week-schedule">
+                <div class="day-card active">
+                    <div class="day-header">
+                        <h3>Day 1 - Monday</h3>
+                        <span class="workout-type">Upper Body Strength</span>
+                    </div>
+                    <div class="exercise-count">
+                        <i class="fas fa-dumbbell"></i> 5 exercises
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3>Day 2 - Wednesday</h3>
+                        <span class="workout-type">Lower Body Power</span>
+                    </div>
+                    <div class="exercise-count">
+                        <i class="fas fa-dumbbell"></i> 5 exercises
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3>Day 3 - Friday</h3>
+                        <span class="workout-type">Full Body</span>
+                    </div>
+                    <div class="exercise-count">
+                        <i class="fas fa-dumbbell"></i> 6 exercises
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Workout -->
+        <div class="workout-plan-card">
+            <div class="workout-plan-header">
+                <div class="workout-plan-title">
+                    <h2><i class="fas fa-dumbbell"></i> Day 1 - Upper Body Strength</h2>
+                </div>
+                <div class="plan-status-badge">
+                    <i class="far fa-calendar-check"></i> Monday
+                </div>
+            </div>
+            
+            <div class="exercise-list">
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">
+                            <i class="fas fa-hand-rock"></i>
+                            Barbell Bench Press
+                        </div>
+                        <span class="exercise-day">Monday</span>
+                    </div>
+                    <div class="exercise-details">
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-sort-numeric-up"></i> Sets</div>
+                            <div class="exercise-detail-value">4</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-redo"></i> Reps</div>
+                            <div class="exercise-detail-value">8-10</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-hourglass-half"></i> Rest</div>
+                            <div class="exercise-detail-value">90s</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-weight"></i> Weight</div>
+                            <div class="exercise-detail-value">185 lbs</div>
+                        </div>
+                    </div>
+                    <div class="exercise-notes">
+                        <p><strong>Notes:</strong> Focus on controlled movement. Lower the bar to chest level, pause briefly, then press up explosively. Keep your shoulder blades retracted throughout the movement.</p>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">
+                            <i class="fas fa-hand-paper"></i>
+                            Incline Dumbbell Press
+                        </div>
+                        <span class="exercise-day">Monday</span>
+                    </div>
+                    <div class="exercise-details">
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-sort-numeric-up"></i> Sets</div>
+                            <div class="exercise-detail-value">3</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-redo"></i> Reps</div>
+                            <div class="exercise-detail-value">10-12</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-hourglass-half"></i> Rest</div>
+                            <div class="exercise-detail-value">60s</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-weight"></i> Weight</div>
+                            <div class="exercise-detail-value">65 lbs</div>
+                        </div>
+                    </div>
+                    <div class="exercise-notes">
+                        <p><strong>Notes:</strong> Set bench to 30-45 degree angle. Keep dumbbells aligned with upper chest. Control the descent and squeeze at the top.</p>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">
+                            <i class="fas fa-arrows-alt-h"></i>
+                            Bent Over Barbell Row
+                        </div>
+                        <span class="exercise-day">Monday</span>
+                    </div>
+                    <div class="exercise-details">
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-sort-numeric-up"></i> Sets</div>
+                            <div class="exercise-detail-value">4</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-redo"></i> Reps</div>
+                            <div class="exercise-detail-value">8-10</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-hourglass-half"></i> Rest</div>
+                            <div class="exercise-detail-value">90s</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-weight"></i> Weight</div>
+                            <div class="exercise-detail-value">155 lbs</div>
+                        </div>
+                    </div>
+                    <div class="exercise-notes">
+                        <p><strong>Notes:</strong> Maintain a flat back with hips hinged. Pull bar to lower chest/upper abdomen. Squeeze shoulder blades together at the top.</p>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">
+                            <i class="fas fa-hand-point-up"></i>
+                            Overhead Shoulder Press
+                        </div>
+                        <span class="exercise-day">Monday</span>
+                    </div>
+                    <div class="exercise-details">
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-sort-numeric-up"></i> Sets</div>
+                            <div class="exercise-detail-value">3</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-redo"></i> Reps</div>
+                            <div class="exercise-detail-value">10-12</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-hourglass-half"></i> Rest</div>
+                            <div class="exercise-detail-value">60s</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-weight"></i> Weight</div>
+                            <div class="exercise-detail-value">95 lbs</div>
+                        </div>
+                    </div>
+                    <div class="exercise-notes">
+                        <p><strong>Notes:</strong> Keep core tight and avoid excessive back arching. Press bar straight up overhead. Lock out arms at the top with slight pause.</p>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                            Cable Tricep Pushdown
+                        </div>
+                        <span class="exercise-day">Monday</span>
+                    </div>
+                    <div class="exercise-details">
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-sort-numeric-up"></i> Sets</div>
+                            <div class="exercise-detail-value">3</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-redo"></i> Reps</div>
+                            <div class="exercise-detail-value">12-15</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-hourglass-half"></i> Rest</div>
+                            <div class="exercise-detail-value">45s</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-weight"></i> Weight</div>
+                            <div class="exercise-detail-value">80 lbs</div>
+                        </div>
+                    </div>
+                    <div class="exercise-notes">
+                        <p><strong>Notes:</strong> Keep elbows tucked to sides. Full extension at bottom with a squeeze. Controlled return to starting position.</p>
+                    </div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">
+                            <i class="fas fa-fist-raised"></i>
+                            Barbell Bicep Curl
+                        </div>
+                        <span class="exercise-day">Monday</span>
+                    </div>
+                    <div class="exercise-details">
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-sort-numeric-up"></i> Sets</div>
+                            <div class="exercise-detail-value">3</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-redo"></i> Reps</div>
+                            <div class="exercise-detail-value">12-15</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-hourglass-half"></i> Rest</div>
+                            <div class="exercise-detail-value">45s</div>
+                        </div>
+                        <div class="exercise-detail">
+                            <div class="exercise-detail-label"><i class="fas fa-weight"></i> Weight</div>
+                            <div class="exercise-detail-value">75 lbs</div>
+                        </div>
+                    </div>
+                    <div class="exercise-notes">
+                        <p><strong>Notes:</strong> Stand with feet shoulder-width apart. Curl bar up keeping elbows stationary. Squeeze biceps at top. No swinging or momentum.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button type="button" class="btn btn-primary" onclick="openPlanDetailsModal()">
+                    <i class="fas fa-info-circle me-2"></i>View Full Plan Details
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="openRequestChangeModal()">
+                    <i class="fas fa-edit me-2"></i>Request Plan Change
+                </button>
+            </div>
+        </div>
+
+        <!-- Previous Workout Plan -->
+        <div class="workout-plan-card">
+            <div class="workout-plan-header">
+                <div class="workout-plan-title">
+                    <h2><i class="fas fa-running"></i> Fat Loss & Conditioning</h2>
+                    <div class="workout-plan-meta">
+                        <span><i class="fas fa-calendar"></i> 6 Weeks Program</span>
+                        <span><i class="fas fa-clock"></i> 45-60 min/session</span>
+                        <span><i class="fas fa-chart-line"></i> Beginner-Intermediate</span>
+                    </div>
+                </div>
+                <span class="plan-status-badge completed"><i class="fas fa-check-circle"></i> Completed</span>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-label">Overall Progress</span>
+                    <span class="progress-percentage">100%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- Summary Stats -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                <div style="background: rgba(255, 255, 255, 0.03); padding: 1rem; border-radius: 10px; text-align: center;">
+                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 0.3rem;">Total Workouts</div>
+                    <div style="color: var(--text-primary); font-size: 1.5rem; font-weight: 700;">24</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.03); padding: 1rem; border-radius: 10px; text-align: center;">
+                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 0.3rem;">Calories Burned</div>
+                    <div style="color: var(--text-primary); font-size: 1.5rem; font-weight: 700;">18,500</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.03); padding: 1rem; border-radius: 10px; text-align: center;">
+                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 0.3rem;">Weight Lost</div>
+                    <div style="color: var(--text-primary); font-size: 1.5rem; font-weight: 700;">12 lbs</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.03); padding: 1rem; border-radius: 10px; text-align: center;">
+                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 0.3rem;">Completion Rate</div>
+                    <div style="color: var(--text-primary); font-size: 1.5rem; font-weight: 700;">100%</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons" style="margin-top: 1.5rem;">
+                <button class="btn btn-secondary" onclick="openCompletedPlansModal()"><i class="fas fa-eye"></i> View Completed Plans</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Plan Details Modal -->
+    <div class="modal-overlay" id="planDetailsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> Full Plan Details</h3>
+            </div>
+            <div class="modal-body">
+                <div class="plan-detail-section">
+                    <h4><i class="fas fa-bullseye"></i> Program Goals</h4>
+                    <div class="plan-detail-item">
+                        <p>This 4-week muscle building program is designed to help you gain lean muscle mass through progressive overload and compound movements. Focus on proper form and gradually increasing weight.</p>
+                    </div>
+                </div>
+
+                <div class="plan-detail-section">
+                    <h4><i class="fas fa-calendar-week"></i> Weekly Schedule</h4>
+                    <div class="plan-detail-item">
+                        <h5>Monday - Upper Body Strength</h5>
+                        <p>Focus on chest, back, shoulders, and arms with compound and isolation exercises.</p>
+                    </div>
+                    <div class="plan-detail-item">
+                        <h5>Wednesday - Lower Body Power</h5>
+                        <p>Squats, deadlifts, and leg exercises to build lower body strength and mass.</p>
+                    </div>
+                    <div class="plan-detail-item">
+                        <h5>Friday - Full Body Hypertrophy</h5>
+                        <p>High volume training targeting all major muscle groups for maximum growth.</p>
+                    </div>
+                    <div class="plan-detail-item">
+                        <h5>Saturday - Active Recovery</h5>
+                        <p>Light cardio, stretching, and mobility work to aid recovery.</p>
+                    </div>
+                </div>
+
+                <div class="plan-detail-section">
+                    <h4><i class="fas fa-clipboard-list"></i> Nutrition Guidelines</h4>
+                    <div class="plan-detail-item">
+                        <p><strong>Protein:</strong> 1.6-2.2g per kg of body weight daily</p>
+                        <p><strong>Carbs:</strong> 4-6g per kg for energy and recovery</p>
+                        <p><strong>Fats:</strong> 0.8-1g per kg for hormone production</p>
+                        <p><strong>Hydration:</strong> Minimum 3-4 liters of water daily</p>
+                    </div>
+                </div>
+
+                <div class="plan-detail-section">
+                    <h4><i class="fas fa-lightbulb"></i> Important Notes</h4>
+                    <div class="plan-detail-item">
+                        <p>• Always warm up for 5-10 minutes before training</p>
+                        <p>• Rest 48 hours between training the same muscle groups</p>
+                        <p>• Track your weights and aim to progress each week</p>
+                        <p>• Get 7-9 hours of quality sleep for optimal recovery</p>
+                        <p>• Contact your coach if you experience any pain or discomfort</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePlanDetailsModal()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Plan Change Modal -->
+    <div class="modal-overlay" id="requestChangeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Request Plan Change</h3>
+            </div>
+            <div class="modal-body">
+                <form id="requestChangeForm" onsubmit="submitPlanChangeRequest(event)">
+                    <div class="form-group">
+                        <label for="changeReason">Reason for Change</label>
+                        <select id="changeReason" required>
+                            <option value="">Select a reason...</option>
+                            <option value="too-difficult">Program is too difficult</option>
+                            <option value="too-easy">Program is too easy</option>
+                            <option value="injury">Injury or physical limitation</option>
+                            <option value="time-constraint">Time constraints</option>
+                            <option value="equipment">Equipment not available</option>
+                            <option value="goals-changed">My goals have changed</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="changeDetails">Details</label>
+                        <textarea id="changeDetails" placeholder="Please provide more details about your request..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredFocus">Preferred Focus (Optional)</label>
+                        <select id="preferredFocus">
+                            <option value="">Select preferred focus...</option>
+                            <option value="strength">Strength Training</option>
+                            <option value="hypertrophy">Muscle Building</option>
+                            <option value="endurance">Endurance</option>
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="athletic">Athletic Performance</option>
+                            <option value="general">General Fitness</option>
+                        </select>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeRequestChangeModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-primary" onclick="submitPlanChangeRequest(event)">
+                    <i class="fas fa-paper-plane"></i> Submit Request
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal" style="max-width: 400px; text-align: center;">
+            <div class="modal-body" style="padding: 2.5rem 2rem;">
+                <div style="margin-bottom: 1.5rem;">
+                    <div class="success-icon" style="width: 80px; height: 80px; background: rgba(34, 197, 94, 0.1); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                        <i class="fas fa-check-circle" style="font-size: 3rem; color: #22c55e;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.75rem; color: var(--text-primary);">Request Submitted!</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.5;">Your plan change request has been sent to your coach. We'll review it and get back to you soon.</p>
+                </div>
+                <button class="btn btn-primary" onclick="closeSuccessModal()" style="margin: 0 auto; padding: 0.75rem 2rem;">
+                    <i class="fas fa-check"></i> Got it!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-panel-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button class="modal-close" onclick="closeNotificationPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-panel-body">
+            <div class="notification-list-item unread">
+                <div style="display: flex; gap: 1rem;">
+                    <div class="notification-icon-box success">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <h4 style="color: var(--text-primary); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem;">Workout Plan Updated</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; margin-bottom: 0.5rem;">Your coach has updated your workout plan for this week</p>
+                        <span class="notification-time">5 minutes ago</span>
+                    </div>
+                </div>
+            </div>
+            <div class="notification-list-item unread">
+                <div style="display: flex; gap: 1rem;">
+                    <div class="notification-icon-box info">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <h4 style="color: var(--text-primary); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem;">Session Reminder</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; margin-bottom: 0.5rem;">Your workout starts in 2 hours</p>
+                        <span class="notification-time">1 hour ago</span>
+                    </div>
+                </div>
+            </div>
+            <div class="notification-list-item unread">
+                <div style="display: flex; gap: 1rem;">
+                    <div class="notification-icon-box success">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <h4 style="color: var(--text-primary); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem;">New Achievement!</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; margin-bottom: 0.5rem;">You've completed 5 workouts this week</p>
+                        <span class="notification-time">3 hours ago</span>
+                    </div>
+                </div>
+            </div>
+            <div class="notification-list-item">
+                <div style="display: flex; gap: 1rem;">
+                    <div class="notification-icon-box info">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <h4 style="color: var(--text-primary); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem;">Coach Message</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; margin-bottom: 0.5rem;">Coach Mike sent you workout tips</p>
+                        <span class="notification-time">Yesterday</span>
+                    </div>
+                </div>
+            </div>
+            <div class="notification-list-item">
+                <div style="display: flex; gap: 1rem;">
+                    <div class="notification-icon-box success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <h4 style="color: var(--text-primary); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem;">Workout Completed</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; margin-bottom: 0.5rem;">Upper Body Strength session completed successfully</p>
+                        <span class="notification-time">2 days ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <h3><i class="fas fa-comments"></i> Messages</h3>
+            <button class="modal-close" onclick="closeChatPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message received">
+                <div class="message-avatar">CM</div>
+                <div>
+                    <div class="message-content">
+                        <div class="message-sender">Coach Mike</div>
+                        <div class="message-text">Hey Ashley! Great job on today's workout. Keep up the excellent form!</div>
+                        <div class="message-time">2 hours ago</div>
+                    </div>
+                </div>
+            </div>
+            <div class="message sent">
+                <div class="message-avatar">AQ</div>
+                <div>
+                    <div class="message-content">
+                        <div class="message-text">Thank you Coach! I'm feeling stronger already. Can we schedule an extra session this week?</div>
+                        <div class="message-time">1 hour ago</div>
+                    </div>
+                </div>
+            </div>
+            <div class="message received">
+                <div class="message-avatar">CM</div>
+                <div>
+                    <div class="message-content">
+                        <div class="message-sender">Coach Mike</div>
+                        <div class="message-text">Absolutely! I have slots available on Thursday at 7 PM. Does that work for you?</div>
+                        <div class="message-time">45 minutes ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+                <textarea class="chat-input" id="chatInput" placeholder="Type your message..." rows="1"></textarea>
+                <button class="chat-send-btn" onclick="sendChatMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chat Panel Functions
+        function toggleChatPanel() {
+            const panel = document.getElementById('chatPanel');
+            const notifPanel = document.getElementById('notificationPanel');
+            
+            notifPanel.classList.remove('active');
+            panel.classList.toggle('active');
+            
+            // Auto-focus input when opening
+            if (panel.classList.contains('active')) {
+                setTimeout(() => {
+                    const chatInput = document.getElementById('chatInput');
+                    if (chatInput) chatInput.focus();
+                }, 300);
+            }
+        }
+
+        function closeChatPanel() {
+            const panel = document.getElementById('chatPanel');
+            panel.classList.remove('active');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const messagesContainer = document.getElementById('chatMessages');
+                const now = new Date();
+                const timeStr = 'Just now';
+                
+                const messageHTML = `
+                    <div class="message sent">
+                        <div class="message-avatar">AQ</div>
+                        <div>
+                            <div class="message-content">
+                                <div class="message-text">${message}</div>
+                                <div class="message-time">${timeStr}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                messagesContainer.insertAdjacentHTML('beforeend', messageHTML);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                input.value = '';
+                input.style.height = 'auto';
+                
+                // Simulate auto-reply after 1 second
+                if (Math.random() > 0.3) { // 70% chance of getting a reply
+                    setTimeout(() => {
+                        const replies = [
+                            "Great! Let me know if you need any adjustments to your plan.",
+                            "Got it! I'll review and get back to you soon.",
+                            "Thanks for the update! Keep up the good work!",
+                            "I've noted that down. Is there anything else you'd like to discuss?",
+                            "Perfect! I'll make those changes to your schedule."
+                        ];
+                        const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                        
+                        const replyHTML = `
+                            <div class="message received">
+                                <div class="message-avatar">CM</div>
+                                <div>
+                                    <div class="message-content">
+                                        <div class="message-sender">Coach Mike</div>
+                                        <div class="message-text">${randomReply}</div>
+                                        <div class="message-time">Just now</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        
+                        messagesContainer.insertAdjacentHTML('beforeend', replyHTML);
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    }, 1000);
+                }
+            }
+        }
+
+        // Initialize chat panel
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chatInput');
+            
+            if (chatInput) {
+                // Handle Enter key (send message)
+                chatInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        sendChatMessage();
+                    }
+                });
+
+                // Auto-resize textarea as user types
+                chatInput.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+                    
+                    // Limit height to 150px
+                    if (this.scrollHeight > 150) {
+                        this.style.overflowY = 'auto';
+                    } else {
+                        this.style.overflowY = 'hidden';
+                    }
+                });
+                
+                // Initial height adjustment
+                chatInput.dispatchEvent(new Event('input'));
+            }
+            
+            // Close chat panel when clicking outside
+            document.addEventListener('click', function(e) {
+                const chatPanel = document.getElementById('chatPanel');
+                const chatIcon = document.querySelector('.chat-icon');
+                
+                if (chatPanel && chatIcon && 
+                    !chatPanel.contains(e.target) && 
+                    !chatIcon.contains(e.target)) {
+                    closeChatPanel();
+                }
+            });
+        });
+
+        // Toggle profile dropdown
+        function toggleProfileDropdown() {
+            const profile = document.querySelector('.user-profile');
+            profile.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.user-profile');
+            const isClickInside = dropdown.contains(event.target);
+            
+            if (!isClickInside) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Sidebar toggle and hover effect
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('expanded');
+        }
+
+        const sidebar = document.getElementById('sidebar');
+        sidebar.addEventListener('mouseenter', function() {
+            this.classList.add('expanded');
+        });
+        sidebar.addEventListener('mouseleave', function() {
+            this.classList.remove('expanded');
+        });
+
+        // Plan Details Modal
+        function openPlanDetailsModal() {
+            const modal = document.getElementById('planDetailsModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePlanDetailsModal() {
+            const modal = document.getElementById('planDetailsModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Request Change Modal
+        function openRequestChangeModal() {
+            const modal = document.getElementById('requestChangeModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRequestChangeModal() {
+            const modal = document.getElementById('requestChangeModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitPlanChangeRequest(event) {
+            event.preventDefault();
+            
+            // Here you would typically send the form data to your server
+            // For example:
+            // const formData = {
+            //     reason: document.getElementById('changeReason').value,
+            //     details: document.getElementById('changeDetails').value,
+            //     preferredFocus: document.getElementById('preferredFocus').value
+            // };
+            // fetch('/api/submit-request', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(formData)
+            // });
+
+            // For demo purposes, we'll just close the request modal and show success
+            closeRequestChangeModal();
+            
+            // Show success modal
+            document.getElementById('successModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Reset the form
+            document.getElementById('requestChangeForm').reset();
+        }
+        
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Completed Plans Modal
+        function openCompletedPlansModal() {
+            const modal = document.getElementById('completedPlansModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCompletedPlansModal() {
+            const modal = document.getElementById('completedPlansModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Notification Panel
+        function toggleNotificationPanel() {
+            const panel = document.getElementById('notificationPanel');
+            panel.classList.toggle('active');
+            
+            if (panel.classList.contains('active')) {
+                const badge = document.querySelector('.notification-badge');
+                if (badge) badge.style.display = 'none';
+            }
+        }
+
+        function closeNotificationPanel() {
+            const panel = document.getElementById('notificationPanel');
+            panel.classList.remove('active');
+        }
+
+        // Close modals when clicking on overlay
+        document.getElementById('planDetailsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePlanDetailsModal();
+            }
+        });
+
+        document.getElementById('requestChangeModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeRequestChangeModal();
+            }
+        });
+
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSuccessModal();
+            }
+        });
+
+        document.getElementById('completedPlansModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCompletedPlansModal();
+            }
+        });
+
+        // Close notification panel when clicking outside
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('notificationPanel');
+            const notifIcon = document.querySelector('.notification-icon');
+            
+            if (panel.classList.contains('active') && 
+                !panel.contains(e.target) && 
+                !notifIcon.contains(e.target)) {
+                closeNotificationPanel();
+            }
+        });
+
+        // Close everything on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePlanDetailsModal();
+                closeRequestChangeModal();
+                closeNotificationPanel();
+            }
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userProfileDropdown');
+            const isClickInside = dropdown.contains(event.target);
+            
+            if (!isClickInside) {
+                const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+                dropdownMenu.style.opacity = '0';
+                dropdownMenu.style.visibility = 'hidden';
+                dropdownMenu.style.transform = 'translateY(10px)';
+            }
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.sidebar-toggle');
+            
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(event.target) && sidebar.classList.contains('expanded')) {
+                    sidebar.classList.remove('expanded');
+                }
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.top-navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+    <!-- Completed Plans Modal -->
+    <div class="modal-overlay" id="completedPlansModal">
+        <div class="modal" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-history"></i> Completed Workout Plans</h3>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <div class="completed-plans-container" style="max-height: 60vh; overflow-y: auto; padding: 1.5rem;">
+                    <!-- Sample Completed Plan 1 -->
+                    <div class="completed-plan-item" style="background: var(--card-bg); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; border: 1px solid var(--card-border);">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 1rem;">
+                            <div>
+                                <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-dumbbell" style="color: var(--primary-yellow);"></i>
+                                    Muscle Building Program
+                                </h4>
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    <span style="font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.25rem;">
+                                        <i class="far fa-calendar-alt" style="color: var(--primary-gray);"></i>
+                                        Completed: Oct 25, 2025
+                                    </span>
+                                    <span style="font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.25rem;">
+                                        <i class="far fa-clock" style="color: var(--primary-gray);"></i>
+                                        4 weeks
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="badge" style="background: #22c55e; color: white; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.8rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle"></i>
+                                Completed
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 200px;">
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Achievements</div>
+                                <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-primary); font-size: 0.9rem;">
+                                    <li>Gained 2kg of muscle mass</li>
+                                    <li>Increased bench press by 15%</li>
+                                    <li>Completed all 20 scheduled workouts</li>
+                                </ul>
+                            </div>
+                            <div style="flex: 1; min-width: 200px;">
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Stats</div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                                    <div style="text-align: center; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px; min-width: 80px;">
+                                        <div style="font-size: 1.25rem; font-weight: 600; color: var(--primary-yellow);">20</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Workouts</div>
+                                    </div>
+                                    <div style="text-align: center; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px; min-width: 80px;">
+                                        <div style="font-size: 1.25rem; font-weight: 600; color: #22c55e;">95%</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Completion</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1rem; display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap;">
+                            <button class="btn btn-sm btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                                <i class="fas fa-eye me-1"></i> View Details
+                            </button>
+                            <button class="btn btn-sm btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                                <i class="fas fa-redo me-1"></i> Restart Plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Empty State (hidden by default) -->
+                    <div class="empty-state" style="display: none; text-align: center; padding: 2rem 1rem; color: var(--text-secondary);">
+                        <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;">
+                            <i class="far fa-calendar-check"></i>
+                        </div>
+                        <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary);">No Completed Plans Yet</h4>
+                        <p style="margin: 0; font-size: 0.95rem;">Complete your current workout plans to see them here!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCompletedPlansModal()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

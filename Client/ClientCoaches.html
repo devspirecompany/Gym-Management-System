@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Coaches - X-TRIM FIT GYM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F9C513;
+            --primary-dark: #00cc7d;
+            --bg-dark: #0a0e17;
+            --bg-darker: #060a10;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a8b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation Bar */
+        .top-navbar {
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+        }
+
+        .logo {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 12px rgba(248, 197, 19, 0.6));
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, #E41E26, #6A7B94, #F9C513);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification-icon {
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .notification-icon:hover {
+            color: var(--primary);
+            background: rgba(0, 255, 157, 0.1);
+            border-color: rgba(0, 255, 157, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: linear-gradient(135deg, #ff3b30, #ff2d55);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.3rem;
+            border-radius: 9px;
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 2px 8px rgba(255, 59, 48, 0.3);
+        }
+
+        .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    padding: 0.5rem 0.8rem 0.5rem 0.5rem;
+    border-radius: 12px;
+    transition: var(--transition);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: visible;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--bg-darker);
+    border-radius: 12px;
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1001;
+}
+
+.user-profile:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1.2rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--primary);
+    padding-left: 1.4rem;
+}
+
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+    margin: 0.3rem 0;
+}
+
+        .user-profile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .user-profile:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 255, 157, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-profile:hover::before {
+            opacity: 1;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #E41E26, #6A7B94, #F9C513);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-darker);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(233, 30, 38, 0.3);
+            transition: var(--transition);
+        }
+
+        .user-profile:hover .user-avatar {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .user-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .user-info p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .user-info p::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 2px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 90px;
+            height: calc(100vh - 80px);
+            background: rgba(10, 14, 23, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            z-index: 900;
+            padding: 1.5rem 0;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.expanded {
+                transform: translateX(0);
+                width: 280px;
+                box-shadow: 5px 0 30px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        .sidebar.expanded {
+            width: 280px;
+            padding: 1.5rem;
+        }
+
+        .sidebar-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            color: var(--primary);
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 0 0 1.5rem 1rem;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toggle {
+                display: flex;
+            }
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(0, 255, 157, 0.2);
+            transform: translateX(3px);
+        }
+
+        .sidebar-toggle i {
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .sidebar.expanded .sidebar-toggle i {
+            transform: rotate(-180deg);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 1.2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            white-space: nowrap;
+            border-radius: 12px;
+            margin: 0 0.5rem;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .sidebar-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu a:hover::before {
+            opacity: 1;
+        }
+
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.15), transparent);
+            color: var(--primary);
+            font-weight: 600;
+            border-left: 3px solid var(--primary);
+            margin-left: 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .sidebar-menu a i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar-menu a span {
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            position: relative;
+            z-index: 1;
+            transform: translateX(-10px);
+        }
+
+        .sidebar.expanded .sidebar-menu a span {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 90px;
+            margin-top: 80px;
+            padding: 2.5rem;
+            min-height: calc(100vh - 80px);
+            transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar.expanded ~ .main-content {
+            margin-left: 280px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+                padding-top: 5.5rem;
+            }
+            
+            .sidebar.expanded ~ .main-content {
+                margin-left: 0;
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .page-header h1 i {
+            color: var(--primary);
+            font-size: 0.9em;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Current Coach Section */
+        .current-coach-section {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.05), rgba(0, 168, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .current-coach-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E41E26, #6A7B94, #F9C513);
+        }
+
+        .current-coach-badge {
+            display: inline-block;
+            background: rgba(0, 255, 157, 0.15);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .current-coach-section h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .current-coach-section h2 i {
+            color: var(--primary);
+        }
+
+        /* Coach Card */
+        .coach-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .coach-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .coach-card.current {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.2);
+        }
+
+        .coach-card.current::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E41E26, #6A7B94, #F9C513);
+        }
+
+        .coach-header {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .coach-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #E41E26, #6A7B94, #F9C513);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--bg-darker);
+            flex-shrink: 0;
+            box-shadow: 0 10px 30px rgba(233, 30, 38, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .coach-photo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .coach-main-info {
+            flex: 1;
+        }
+
+        .coach-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .current-badge {
+            background: rgba(0, 255, 157, 0.15);
+            color: var(--primary);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .coach-title {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .coach-title i {
+            color: var(--primary);
+        }
+
+        .coach-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .coach-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .coach-stat i {
+            color: var(--primary);
+            font-size: 1em;
+        }
+
+        .coach-stat strong {
+            color: var(--text-primary);
+        }
+
+        .coach-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .coach-expertise {
+            margin-bottom: 1.5rem;
+        }
+
+        .coach-expertise h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .coach-expertise h4 i {
+            color: var(--primary);
+            font-size: 0.9em;
+        }
+
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .expertise-tag {
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            color: var(--primary);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .expertise-tag:hover {
+            background: rgba(0, 255, 157, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .availability-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .availability-status.available {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .availability-status.busy {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .availability-status.unavailable {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .availability-status i {
+            font-size: 0.7rem;
+        }
+
+        .coach-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background: rgba(0, 255, 157, 0.15);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: rgba(0, 255, 157, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-switch {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.2), rgba(0, 168, 255, 0.2));
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            color: var(--primary);
+        }
+
+        .btn-switch:hover {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.25), rgba(0, 168, 255, 0.25));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+        }
+
+        /* Available Coaches Section */
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .coaches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .modal-body {
+            margin-bottom: 2rem;
+        }
+
+        .modal-body textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            resize: vertical;
+            transition: var(--transition);
+        }
+
+        .modal-body textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .coaches-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .top-navbar {
+                padding: 0 1.5rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+                padding-top: 5.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .current-coach-section {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-navbar {
+                height: 70px;
+            }
+            
+            .sidebar {
+                top: 70px;
+                height: calc(100vh - 70px);
+            }
+            
+            .main-content {
+                padding: 1.25rem;
+                padding-top: 5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .coaches-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .coach-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .coach-photo {
+                width: 120px;
+                height: 120px;
+                font-size: 3rem;
+            }
+
+            .coach-name {
+                justify-content: center;
+            }
+
+            .coach-title {
+                justify-content: center;
+            }
+
+            .coach-stats {
+                justify-content: center;
+            }
+            
+            .user-info {
+                display: none;
+            }
+
+            .current-coach-section {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.6rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .coach-card {
+                padding: 1.5rem;
+            }
+
+            .coach-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .modal-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <img src="logo.png" alt="X-TRIM FIT GYM" class="logo-img">
+        </div>
+        <div class="nav-right">
+            <div class="notification-icon">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="user-profile" id="userProfileDropdown">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <h4>John Doe</h4>
+                    <p>Premium Member</p>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+                <!-- Dropdown Menu -->
+                <div class="dropdown-menu">
+                    <a href="ClientSettings.html" class="dropdown-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="ClientDashboard.html"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+            <li><a href="ClientWorkouts.html"><i class="fas fa-dumbbell"></i><span>Workout Plans</span></a></li>
+            <li><a href="ClientSchedule.html"><i class="fas fa-calendar-alt"></i><span>My Schedule</span></a></li>
+            <li><a href="ClientMealPlan.html"><i class="fas fa-utensils"></i><span>Meal Plans</span></a></li>
+            <li><a href="ClientProgress.html"><i class="fas fa-chart-line"></i><span>Progress</span></a></li>
+            <li><a href="ClientAchievement.html"><i class="fas fa-trophy"></i><span>Achievements</span></a></li>
+            <li><a href="ClientCoaches.html" class="active"><i class="fas fa-user-friends"></i><span>My Coach</span></a></li>
+            <li><a href="ClientMembership.html"><i class="fas fa-credit-card"></i><span>Membership</span></a></li>
+           
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-user-tie"></i> My Coaches</h1>
+            <p>Connect with expert coaches to achieve your fitness goals</p>
+        </div>
+
+        <!-- Current Coach Section -->
+        <div class="current-coach-section">
+            <span class="current-coach-badge">
+                <i class="fas fa-star"></i> YOUR CURRENT COACH
+            </span>
+            <h2><i class="fas fa-user-check"></i> Your Assigned Coach</h2>
+            
+            <div class="coach-card current">
+                <div class="coach-header">
+                    <div class="coach-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="coach-main-info">
+                        <h3 class="coach-name">
+                            Coach Mike Rodriguez
+                            <span class="current-badge">CURRENT</span>
+                        </h3>
+                        <p class="coach-title">
+                            <i class="fas fa-award"></i>
+                            Strength & Conditioning Specialist
+                        </p>
+                        <div class="coach-stats">
+                            <div class="coach-stat">
+                                <i class="fas fa-star"></i>
+                                <strong>4.9</strong> Rating
+                            </div>
+                            <div class="coach-stat">
+                                <i class="fas fa-calendar"></i>
+                                <strong>10+</strong> Years Experience
+                            </div>
+                            <div class="coach-stat">
+                                <i class="fas fa-users"></i>
+                                <strong>150+</strong> Clients Trained
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="coach-description">
+                    Mike specializes in building muscle mass and strength training. With over a decade of experience, he has helped hundreds of clients transform their bodies and exceed their fitness goals. His personalized approach combines science-based training with motivational coaching.
+                </p>
+
+                <div class="coach-expertise">
+                    <h4><i class="fas fa-dumbbell"></i> Expertise Areas</h4>
+                    <div class="expertise-tags">
+                        <span class="expertise-tag">Strength Training</span>
+                        <span class="expertise-tag">Muscle Building</span>
+                        <span class="expertise-tag">Powerlifting</span>
+                        <span class="expertise-tag">Sports Performance</span>
+                        <span class="expertise-tag">Nutrition Guidance</span>
+                    </div>
+                </div>
+
+                <div class="availability-status available">
+                    <i class="fas fa-circle"></i>
+                    Available for Sessions
+                </div>
+
+                <div class="coach-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-comment"></i>
+                        Message Coach
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-calendar-alt"></i>
+                        View Schedule
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        View Full Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Coaches Section -->
+        <div class="available-coaches-section">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                All Available Coaches
+            </h2>
+
+            <div class="coaches-grid">
+                <!-- Coach 1 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="coach-main-info">
+                            <h3 class="coach-name">Coach Sarah Chen</h3>
+                            <p class="coach-title">
+                                <i class="fas fa-award"></i>
+                                Certified Personal Trainer & Yoga Instructor
+                            </p>
+                            <div class="coach-stats">
+                                <div class="coach-stat">
+                                    <i class="fas fa-star"></i>
+                                    <strong>4.8</strong> Rating
+                                </div>
+                                <div class="coach-stat">
+                                    <i class="fas fa-calendar"></i>
+                                    <strong>8</strong> Years Experience
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="coach-description">
+                        Sarah brings a holistic approach to fitness, combining strength training with flexibility and mindfulness. Perfect for those seeking balanced wellness and stress management through exercise.
+                    </p>
+
+                    <div class="coach-expertise">
+                        <h4><i class="fas fa-dumbbell"></i> Expertise Areas</h4>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Weight Loss</span>
+                            <span class="expertise-tag">Yoga</span>
+                            <span class="expertise-tag">Flexibility</span>
+                            <span class="expertise-tag">Mind-Body Connection</span>
+                        </div>
+                    </div>
+
+                    <div class="availability-status available">
+                        <i class="fas fa-circle"></i>
+                        Available for Sessions
+                    </div>
+
+                    <div class="coach-actions">
+                        <button class="btn btn-switch" onclick="openSwitchModal('Coach Sarah Chen')">
+                            <i class="fas fa-exchange-alt"></i>
+                            Request to Switch
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-info-circle"></i>
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coach 2 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="coach-main-info">
+                            <h3 class="coach-name">Coach James Wilson</h3>
+                            <p class="coach-title">
+                                <i class="fas fa-award"></i>
+                                HIIT & Cardio Specialist
+                            </p>
+                            <div class="coach-stats">
+                                <div class="coach-stat">
+                                    <i class="fas fa-star"></i>
+                                    <strong>4.9</strong> Rating
+                                </div>
+                                <div class="coach-stat">
+                                    <i class="fas fa-calendar"></i>
+                                    <strong>12</strong> Years Experience
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="coach-description">
+                        James is known for his high-energy training sessions and expertise in fat burning. His intense HIIT workouts deliver maximum results in minimum time, perfect for busy professionals.
+                    </p>
+
+                    <div class="coach-expertise">
+                        <h4><i class="fas fa-dumbbell"></i> Expertise Areas</h4>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">HIIT Training</span>
+                            <span class="expertise-tag">Fat Loss</span>
+                            <span class="expertise-tag">Cardio</span>
+                            <span class="expertise-tag">Circuit Training</span>
+                        </div>
+                    </div>
+
+                    <div class="availability-status busy">
+                        <i class="fas fa-circle"></i>
+                        Limited Availability
+                    </div>
+
+                    <div class="coach-actions">
+                        <button class="btn btn-switch" onclick="openSwitchModal('Coach James Wilson')">
+                            <i class="fas fa-exchange-alt"></i>
+                            Request to Switch
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-info-circle"></i>
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coach 3 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="coach-main-info">
+                            <h3 class="coach-name">Coach Maria Garcia</h3>
+                            <p class="coach-title">
+                                <i class="fas fa-award"></i>
+                                Sports Nutrition & Fitness Coach
+                            </p>
+                            <div class="coach-stats">
+                                <div class="coach-stat">
+                                    <i class="fas fa-star"></i>
+                                    <strong>5.0</strong> Rating
+                                </div>
+                                <div class="coach-stat">
+                                    <i class="fas fa-calendar"></i>
+                                    <strong>9</strong> Years Experience
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="coach-description">
+                        Maria offers comprehensive fitness coaching with a strong focus on nutrition. Her dual expertise helps clients achieve sustainable results through proper training and eating habits.
+                    </p>
+
+                    <div class="coach-expertise">
+                        <h4><i class="fas fa-dumbbell"></i> Expertise Areas</h4>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Nutrition Planning</span>
+                            <span class="expertise-tag">Body Composition</span>
+                            <span class="expertise-tag">Meal Prep</span>
+                            <span class="expertise-tag">Metabolic Training</span>
+                        </div>
+                    </div>
+
+                    <div class="availability-status available">
+                        <i class="fas fa-circle"></i>
+                        Available for Sessions
+                    </div>
+
+                    <div class="coach-actions">
+                        <button class="btn btn-switch" onclick="openSwitchModal('Coach Maria Garcia')">
+                            <i class="fas fa-exchange-alt"></i>
+                            Request to Switch
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-info-circle"></i>
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coach 4 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="coach-main-info">
+                            <h3 class="coach-name">Coach David Thompson</h3>
+                            <p class="coach-title">
+                                <i class="fas fa-award"></i>
+                                CrossFit & Functional Training Expert
+                            </p>
+                            <div class="coach-stats">
+                                <div class="coach-stat">
+                                    <i class="fas fa-star"></i>
+                                    <strong>4.7</strong> Rating
+                                </div>
+                                <div class="coach-stat">
+                                    <i class="fas fa-calendar"></i>
+                                    <strong>7</strong> Years Experience
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="coach-description">
+                        David specializes in functional movements and CrossFit training. His dynamic approach builds overall fitness, agility, and real-world strength for everyday activities and sports.
+                    </p>
+
+                    <div class="coach-expertise">
+                        <h4><i class="fas fa-dumbbell"></i> Expertise Areas</h4>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">CrossFit</span>
+                            <span class="expertise-tag">Functional Training</span>
+                            <span class="expertise-tag">Olympic Lifting</span>
+                            <span class="expertise-tag">Mobility</span>
+                        </div>
+                    </div>
+
+                    <div class="availability-status available">
+                        <i class="fas fa-circle"></i>
+                        Available for Sessions
+                    </div>
+
+                    <div class="coach-actions">
+                        <button class="btn btn-switch" onclick="openSwitchModal('Coach David Thompson')">
+                            <i class="fas fa-exchange-alt"></i>
+                            Request to Switch
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-info-circle"></i>
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coach 5 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="coach-main-info">
+                            <h3 class="coach-name">Coach Lisa Anderson</h3>
+                            <p class="coach-title">
+                                <i class="fas fa-award"></i>
+                                Senior Fitness & Rehabilitation Specialist
+                            </p>
+                            <div class="coach-stats">
+                                <div class="coach-stat">
+                                    <i class="fas fa-star"></i>
+                                    <strong>4.9</strong> Rating
+                                </div>
+                                <div class="coach-stat">
+                                    <i class="fas fa-calendar"></i>
+                                    <strong>15</strong> Years Experience
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="coach-description">
+                        Lisa focuses on safe, effective training for mature adults and those recovering from injuries. Her gentle yet effective approach helps clients build strength while preventing injury.
+                    </p>
+
+                    <div class="coach-expertise">
+                        <h4><i class="fas fa-dumbbell"></i> Expertise Areas</h4>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Senior Fitness</span>
+                            <span class="expertise-tag">Rehabilitation</span>
+                            <span class="expertise-tag">Joint Health</span>
+                            <span class="expertise-tag">Balance Training</span>
+                        </div>
+                    </div>
+
+                    <div class="availability-status busy">
+                        <i class="fas fa-circle"></i>
+                        Limited Availability
+                    </div>
+
+                    <div class="coach-actions">
+                        <button class="btn btn-switch" onclick="openSwitchModal('Coach Lisa Anderson')">
+                            <i class="fas fa-exchange-alt"></i>
+                            Request to Switch
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-info-circle"></i>
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coach 6 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="coach-main-info">
+                            <h3 class="coach-name">Coach Alex Martinez</h3>
+                            <p class="coach-title">
+                                <i class="fas fa-award"></i>
+                                Bodybuilding & Physique Coach
+                            </p>
+                            <div class="coach-stats">
+                                <div class="coach-stat">
+                                    <i class="fas fa-star"></i>
+                                    <strong>4.8</strong> Rating
+                                </div>
+                                <div class="coach-stat">
+                                    <i class="fas fa-calendar"></i>
+                                    <strong>11</strong> Years Experience
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="coach-description">
+                        Alex is a competitive bodybuilder who helps clients achieve their dream physique. His expertise in muscle sculpting and contest prep makes him ideal for serious muscle-building goals.
+                    </p>
+
+                    <div class="coach-expertise">
+                        <h4><i class="fas fa-dumbbell"></i> Expertise Areas</h4>
+                        <div class="expertise-tags">
+                            <span class="expertise-tag">Bodybuilding</span>
+                            <span class="expertise-tag">Physique Development</span>
+                            <span class="expertise-tag">Contest Prep</span>
+                            <span class="expertise-tag">Supplementation</span>
+                        </div>
+                    </div>
+
+                    <div class="availability-status unavailable">
+                        <i class="fas fa-circle"></i>
+                        Currently Unavailable
+                    </div>
+
+                    <div class="coach-actions">
+                        <button class="btn btn-switch" onclick="openSwitchModal('Coach Alex Martinez')" disabled style="opacity: 0.5; cursor: not-allowed;">
+                            <i class="fas fa-exchange-alt"></i>
+                            Request to Switch
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-info-circle"></i>
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Switch Coach Modal -->
+    <div class="modal" id="switchModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeSwitchModal()">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-header">
+                <h3>Request Coach Switch</h3>
+                <p>Tell us why you'd like to switch to <strong id="selectedCoachName"></strong></p>
+            </div>
+            <div class="modal-body">
+                <textarea placeholder="Please explain your reason for requesting a coach switch (optional)..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeSwitchModal()">
+                    Cancel
+                </button>
+                <button class="btn btn-primary" onclick="submitSwitchRequest()">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit Request
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('expanded');
+        }
+
+        // Modal Functions
+        function openSwitchModal(coachName) {
+            const modal = document.getElementById('switchModal');
+            const selectedCoachName = document.getElementById('selectedCoachName');
+            selectedCoachName.textContent = coachName;
+            modal.classList.add('active');
+        }
+
+        function closeSwitchModal() {
+            const modal = document.getElementById('switchModal');
+            modal.classList.remove('active');
+        }
+
+        function submitSwitchRequest() {
+            const coachName = document.getElementById('selectedCoachName').textContent;
+            alert(`Switch request submitted for ${coachName}! Our team will review your request and get back to you within 24 hours.`);
+            closeSwitchModal();
+        }
+
+        // Close modal on outside click
+        document.getElementById('switchModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSwitchModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSwitchModal();
+            }
+        });
+    </script>
+</body>
+</html>

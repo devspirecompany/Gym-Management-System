@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-TRIM FIT GYM - Membership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F9C513;
+            --primary-dark: #00cc7d;
+            --bg-dark: #0a0e17;
+            --bg-darker: #060a10;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a8b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation Bar */
+        .top-navbar {
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+        }
+
+        .top-navbar.scrolled {
+            height: 70px;
+            background: rgba(10, 14, 23, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 12px rgba(248, 197, 19, 0.6));
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, #E41E26, #6A7B94, #F9C513);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification-icon {
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .notification-icon:hover {
+            color: var(--primary);
+            background: rgba(0, 255, 157, 0.1);
+            border-color: rgba(0, 255, 157, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: linear-gradient(135deg, #ff3b30, #ff2d55);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.3rem;
+            border-radius: 9px;
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 2px 8px rgba(255, 59, 48, 0.3);
+        }
+
+        .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    padding: 0.5rem 0.8rem 0.5rem 0.5rem;
+    border-radius: 12px;
+    transition: var(--transition);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: visible;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--bg-darker);
+    border-radius: 12px;
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1001;
+}
+
+.user-profile:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1.2rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--primary);
+    padding-left: 1.4rem;
+}
+
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+    margin: 0.3rem 0;
+}
+
+        .user-profile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .user-profile:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 255, 157, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-profile:hover::before {
+            opacity: 1;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #E41E26, #6A7B94, #F9C513);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-darker);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(233, 30, 38, 0.3);
+            transition: var(--transition);
+        }
+
+        .user-profile:hover .user-avatar {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .user-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .user-info p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .user-info p::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 2px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 90px;
+            height: calc(100vh - 80px);
+            background: rgba(10, 14, 23, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            z-index: 900;
+            padding: 1.5rem 0;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.expanded {
+                transform: translateX(0);
+                width: 280px;
+                box-shadow: 5px 0 30px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        .sidebar.expanded {
+            width: 280px;
+            padding: 1.5rem;
+        }
+
+        .sidebar-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            color: var(--primary);
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 0 0 1.5rem 1rem;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toggle {
+                display: flex;
+            }
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(0, 255, 157, 0.2);
+            transform: translateX(3px);
+        }
+
+        .sidebar-toggle i {
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .sidebar.expanded .sidebar-toggle i {
+            transform: rotate(-180deg);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 1.2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            white-space: nowrap;
+            border-radius: 12px;
+            margin: 0 0.5rem;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .sidebar-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu a:hover::before {
+            opacity: 1;
+        }
+
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.15), transparent);
+            color: var(--primary);
+            font-weight: 600;
+            border-left: 3px solid var(--primary);
+            margin-left: 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .sidebar-menu a i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar-menu a span {
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            position: relative;
+            z-index: 1;
+            transform: translateX(-10px);
+        }
+
+        .sidebar.expanded .sidebar-menu a span {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 90px;
+            margin-top: 80px;
+            padding: 2.5rem;
+            min-height: calc(100vh - 80px);
+            transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar.expanded ~ .main-content {
+            margin-left: 280px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+                padding-top: 5.5rem;
+            }
+            
+            .sidebar.expanded ~ .main-content {
+                margin-left: 0;
+            }
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.05), rgba(0, 168, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E41E26, #6A7B94, #F9C513);
+        }
+
+        .page-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .page-header h1 i {
+            color: var(--primary);
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Current Membership Overview */
+        .membership-overview {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .membership-overview {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .current-plan-card {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.1), rgba(0, 168, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .current-plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #E41E26, #6A7B94, #F9C513);
+        }
+
+        .plan-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 255, 157, 0.15);
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .plan-badge i {
+            font-size: 1em;
+        }
+
+        .current-plan-card h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .membership-status {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .status-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .status-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-value {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(0, 255, 157, 0.15);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .status-badge i {
+            font-size: 0.9em;
+        }
+
+        .status-badge.warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: #F59E0B;
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .days-remaining {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .days-remaining .number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .days-remaining .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-header h2 i {
+            color: var(--primary);
+        }
+
+        /* Membership Plans Grid */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .plan-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 255, 157, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .plan-card.featured {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.08), rgba(0, 168, 255, 0.05));
+        }
+
+        .plan-card.featured::before {
+            content: 'CURRENT PLAN';
+            position: absolute;
+            top: 1.5rem;
+            right: -2.5rem;
+            background: var(--primary);
+            color: var(--bg-darker);
+            padding: 0.4rem 3rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+        }
+
+        .plan-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .plan-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-card .price span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .plan-card .description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .plan-card ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .plan-card ul li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .plan-card ul li i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            background: rgba(0, 255, 157, 0.1);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--bg-darker);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.3);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn.danger {
+            background: rgba(220, 38, 38, 0.1);
+            border-color: #DC2626;
+            color: #DC2626;
+        }
+
+        .btn.danger:hover {
+            background: #DC2626;
+            color: white;
+        }
+
+        /* Payment History */
+        .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .payment-table thead {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .payment-table th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .payment-table td {
+            padding: 1.25rem 1rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .payment-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .payment-method {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .payment-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(0, 255, 157, 0.15);
+            color: var(--primary);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .download-btn {
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .download-btn:hover {
+            transform: scale(1.2);
+            color: var(--text-primary);
+        }
+
+        /* Payment Methods */
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-method-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .payment-method-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 255, 157, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .payment-method-card .icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 255, 157, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .payment-method-card h4 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-method-card .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .payment-method-card .actions button {
+            flex: 1;
+            padding: 0.6rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .payment-method-card .actions button:hover {
+            background: rgba(0, 255, 157, 0.1);
+            color: var(--primary);
+            border-color: rgba(0, 255, 157, 0.2);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.08), rgba(0, 168, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .cta-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-card .icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(0, 255, 157, 0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .cta-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .cta-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .page-footer {
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-links a i {
+            font-size: 0.9em;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(220, 38, 38, 0.2);
+            color: #DC2626;
+        }
+
+        .modal-content h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-actions button {
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .membership-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+
+            .user-info {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <img src="logo.png" alt="X-TRIM FIT GYM" class="logo-img">
+        </div>
+        <div class="nav-right">
+            <div class="notification-icon">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="user-profile" id="userProfileDropdown">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <h4>John Doe</h4>
+                    <p>Premium Member</p>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+                <!-- Dropdown Menu -->
+                <div class="dropdown-menu">
+                    <a href="ClientSettings.html" class="dropdown-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="ClientDashboard.html"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+            <li><a href="ClientWorkouts.html"><i class="fas fa-dumbbell"></i><span>Workout Plans</span></a></li>
+            <li><a href="ClientSchedule.html"><i class="fas fa-calendar-alt"></i><span>My Schedule</span></a></li>
+            <li><a href="ClientMealPlan.html"><i class="fas fa-utensils"></i><span>Meal Plans</span></a></li>
+            <li><a href="ClientProgress.html"><i class="fas fa-chart-line"></i><span>Progress</span></a></li>
+            <li><a href="ClientAchievement.html"><i class="fas fa-trophy"></i><span>Achievements</span></a></li>
+            <li><a href="ClientCoaches.html"><i class="fas fa-user-friends"></i><span>My Coach</span></a></li>
+            <li><a href="ClientMembership.html" class="active"><i class="fas fa-credit-card"></i><span>Membership</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-credit-card"></i> Membership Management</h1>
+            <p>Manage your gym membership, view plans, and track your payment history</p>
+        </div>
+
+        <!-- Current Membership Overview -->
+        <div class="membership-overview">
+            <div class="current-plan-card">
+                <div class="plan-badge">
+                    <i class="fas fa-crown"></i> YOUR CURRENT PLAN
+                </div>
+                <h2>Premium Membership</h2>
+                <div class="plan-price">₱2,500<span>/month</span></div>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Full access to all gym facilities, equipment, and premium services</p>
+                
+                <ul class="plan-features">
+                    <li><i class="fas fa-check-circle"></i> Unlimited gym access (24/7)</li>
+                    <li><i class="fas fa-check-circle"></i> Personal training sessions (8/month)</li>
+                    <li><i class="fas fa-check-circle"></i> Customized workout & meal plans</li>
+                    <li><i class="fas fa-check-circle"></i> Free fitness assessments</li>
+                    <li><i class="fas fa-check-circle"></i> Group classes included</li>
+                    <li><i class="fas fa-check-circle"></i> Locker & shower facilities</li>
+                    <li><i class="fas fa-check-circle"></i> Priority booking for classes</li>
+                </ul>
+            </div>
+
+            <div class="membership-status">
+                <div class="status-item">
+                    <div class="status-label">Status</div>
+                    <div class="status-value">
+                        <span class="status-badge">
+                            <i class="fas fa-check-circle"></i> Active
+                        </span>
+                    </div>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-label">Member Since</div>
+                    <div class="status-value">January 15, 2024</div>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-label">Next Billing Date</div>
+                    <div class="status-value">November 9, 2025</div>
+                </div>
+
+                <div class="days-remaining">
+                    <div class="number">30</div>
+                    <div class="label">Days Remaining</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Plans -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2><i class="fas fa-th-large"></i> Available Membership Plans</h2>
+            </div>
+
+            <div class="plans-grid">
+                <!-- Basic Plan -->
+                <div class="plan-card">
+                    <h3>Basic</h3>
+                    <div class="price">₱999<span>/month</span></div>
+                    <p class="description">Perfect for beginners starting their fitness journey</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Gym access (6am-10pm)</li>
+                        <li><i class="fas fa-check"></i> Basic equipment access</li>
+                        <li><i class="fas fa-check"></i> Locker facilities</li>
+                        <li><i class="fas fa-check"></i> 2 group classes/month</li>
+                        <li><i class="fas fa-times" style="color: var(--text-secondary);"></i> Personal training</li>
+                        <li><i class="fas fa-times" style="color: var(--text-secondary);"></i> Meal plans</li>
+                    </ul>
+                    <button class="btn secondary">Select Plan</button>
+                </div>
+
+                <!-- Premium Plan (Current) -->
+                <div class="plan-card featured">
+                    <h3>Premium</h3>
+                    <div class="price">₱2,500<span>/month</span></div>
+                    <p class="description">Complete fitness solution with personal training</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 24/7 gym access</li>
+                        <li><i class="fas fa-check"></i> All equipment access</li>
+                        <li><i class="fas fa-check"></i> 8 personal training sessions</li>
+                        <li><i class="fas fa-check"></i> Unlimited group classes</li>
+                        <li><i class="fas fa-check"></i> Custom workout plans</li>
+                        <li><i class="fas fa-check"></i> Nutrition guidance</li>
+                    </ul>
+                    <button class="btn" disabled style="opacity: 0.6; cursor: not-allowed;">Current Plan</button>
+                </div>
+
+                <!-- VIP Plan -->
+                <div class="plan-card">
+                    <h3>VIP Elite</h3>
+                    <div class="price">₱5,000<span>/month</span></div>
+                    <p class="description">Ultimate experience with exclusive perks and priority access</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 24/7 gym access</li>
+                        <li><i class="fas fa-check"></i> Private training area</li>
+                        <li><i class="fas fa-check"></i> Unlimited personal training</li>
+                        <li><i class="fas fa-check"></i> Dedicated nutrition coach</li>
+                        <li><i class="fas fa-check"></i> Massage therapy (4x/month)</li>
+                        <li><i class="fas fa-check"></i> Guest passes (4x/month)</li>
+                    </ul>
+                    <button class="btn" onclick="upgradePlan('VIP Elite')">Upgrade to VIP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment History -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2><i class="fas fa-history"></i> Payment History</h2>
+            </div>
+
+            <table class="payment-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Oct 9, 2025</td>
+                        <td>Premium Membership - Monthly</td>
+                        <td>₱2,500</td>
+                        <td><span class="payment-method"><i class="fab fa-cc-visa"></i> Visa ****4242</span></td>
+                        <td><span class="payment-status"><i class="fas fa-check-circle"></i> Paid</span></td>
+                        <td><i class="fas fa-download download-btn" onclick="downloadReceipt('OCT2025')"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Sep 9, 2025</td>
+                        <td>Premium Membership - Monthly</td>
+                        <td>₱2,500</td>
+                        <td><span class="payment-method"><i class="fab fa-cc-visa"></i> Visa ****4242</span></td>
+                        <td><span class="payment-status"><i class="fas fa-check-circle"></i> Paid</span></td>
+                        <td><i class="fas fa-download download-btn" onclick="downloadReceipt('SEP2025')"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Aug 9, 2025</td>
+                        <td>Premium Membership - Monthly</td>
+                        <td>₱2,500</td>
+                        <td><span class="payment-method"><i class="fas fa-mobile-alt"></i> GCash</span></td>
+                        <td><span class="payment-status"><i class="fas fa-check-circle"></i> Paid</span></td>
+                        <td><i class="fas fa-download download-btn" onclick="downloadReceipt('AUG2025')"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Jul 9, 2025</td>
+                        <td>Premium Membership - Monthly</td>
+                        <td>₱2,500</td>
+                        <td><span class="payment-method"><i class="fab fa-cc-mastercard"></i> Mastercard ****8888</span></td>
+                        <td><span class="payment-status"><i class="fas fa-check-circle"></i> Paid</span></td>
+                        <td><i class="fas fa-download download-btn" onclick="downloadReceipt('JUL2025')"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2><i class="fas fa-wallet"></i> Saved Payment Methods</h2>
+            </div>
+
+            <div class="payment-methods-grid">
+                <div class="payment-method-card">
+                    <div class="icon"><i class="fab fa-cc-visa"></i></div>
+                    <h4>Visa</h4>
+                    <p>•••• •••• •••• 4242</p>
+                    <p style="font-size: 0.8rem; margin-bottom: 1.5rem;">Expires 12/26</p>
+                    <div class="actions">
+                        <button>Edit</button>
+                        <button onclick="removePaymentMethod('visa')">Remove</button>
+                    </div>
+                </div>
+
+                <div class="payment-method-card">
+                    <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h4>GCash</h4>
+                    <p>+63 ••• ••• 1234</p>
+                    <p style="font-size: 0.8rem; margin-bottom: 1.5rem;">Verified account</p>
+                    <div class="actions">
+                        <button>Edit</button>
+                        <button onclick="removePaymentMethod('gcash')">Remove</button>
+                    </div>
+                </div>
+
+                <div class="payment-method-card" style="border: 2px dashed rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; min-height: 200px;">
+                    <button class="btn secondary" style="width: auto;" onclick="addPaymentMethod()">
+                        <i class="fas fa-plus"></i> Add Payment Method
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <div class="cta-card">
+                <div class="icon"><i class="fas fa-sync-alt"></i></div>
+                <h3>Renew Membership</h3>
+                <p>Extend your current membership and keep enjoying all the benefits</p>
+                <button class="btn" onclick="renewMembership()">Renew Now</button>
+            </div>
+
+            <div class="cta-card">
+                <div class="icon"><i class="fas fa-arrow-up"></i></div>
+                <h3>Upgrade Plan</h3>
+                <p>Get more features and benefits by upgrading to a higher tier</p>
+                <button class="btn" onclick="showUpgradeOptions()">View Upgrades</button>
+            </div>
+
+            <div class="cta-card" style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.05)); border-color: rgba(220, 38, 38, 0.2);">
+                <div class="icon" style="background: rgba(220, 38, 38, 0.15); color: #DC2626;"><i class="fas fa-times-circle"></i></div>
+                <h3>Cancel Subscription</h3>
+                <p>Need to pause or cancel? We're here to help you with the process</p>
+                <button class="btn danger" onclick="showCancelModal()">Cancel Subscription</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="page-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-question-circle"></i> FAQs</a>
+                    <a href="#"><i class="fas fa-headset"></i> Support</a>
+                    <a href="#"><i class="fas fa-file-contract"></i> Terms & Conditions</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Need help? Contact us at support@xtrimfitgym.com</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cancel Confirmation Modal -->
+    <div class="modal" id="cancelModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <h3>Cancel Subscription</h3>
+            <p>Are you sure you want to cancel your membership? You will lose access to all premium features at the end of your current billing period.</p>
+            <p style="color: #DC2626; margin-bottom: 1.5rem;"><i class="fas fa-exclamation-triangle"></i> This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn secondary" onclick="closeModal()">Keep Membership</button>
+                <button class="btn danger" onclick="confirmCancel()">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('expanded');
+        }
+
+        function upgradePlan(planName) {
+            alert(`Upgrading to ${planName}. This would redirect to payment processing.`);
+        }
+
+        function renewMembership() {
+            alert('Processing membership renewal. This would redirect to payment page.');
+        }
+
+        function showUpgradeOptions() {
+            window.scrollTo({ top: document.querySelector('.plans-grid').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function downloadReceipt(month) {
+            alert(`Downloading receipt for ${month}. In a real app, this would download a PDF.`);
+        }
+
+        function removePaymentMethod(method) {
+            if (confirm(`Are you sure you want to remove this ${method} payment method?`)) {
+                alert(`${method} payment method removed successfully.`);
+            }
+        }
+
+        function addPaymentMethod() {
+            alert('This would open a form to add a new payment method.');
+        }
+
+        function showCancelModal() {
+            document.getElementById('cancelModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('cancelModal').classList.remove('active');
+        }
+
+        function confirmCancel() {
+            alert('Membership cancellation processed. You will have access until the end of your billing period.');
+            closeModal();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cancelModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.top-navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
